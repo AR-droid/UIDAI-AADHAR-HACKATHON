@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIDE - Aadhaar Intelligence & Decision Engine</title>
+    <meta name="description"
+        content="Autonomous AI-driven intelligence platform for Aadhaar data analytics and governance insights">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="brand">
+                    <div class="brand-logo">AI</div>
+                    <div class="brand-text">
+                        <h1>AIDE Platform</h1>
+                        <span>Aadhaar Intelligence & Decision Engine</span>
+                    </div>
+                </div>
+
+                <div class="header-controls">
+                    <div class="control-group">
+                        <span class="control-label">State</span>
+                        <select id="stateFilter" class="select-control">
+                            <option value="">All States</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <span class="control-label">Data Type</span>
+                        <select id="dataTypeFilter" class="select-control">
+                            <option value="enrolment">Enrolment</option>
+                            <option value="biometric">Biometric Updates</option>
+                            <option value="demographic">Demographic Updates</option>
+                        </select>
+                    </div>
+                    <button class="btn-icon" id="themeToggle" title="Toggle theme">
+                        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- KPI Grid -->
+                <section class="kpi-grid">
+                    <div class="kpi-card accent-1">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Total Enrolments</span>
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpiEnrolments">--</div>
+                        <div class="kpi-trend neutral" id="kpiEnrolmentsTrend">
+                            <span>Loading data...</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card accent-2">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Biometric Updates</span>
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpiBiometric">--</div>
+                        <div class="kpi-trend neutral" id="kpiBiometricTrend">
+                            <span>Processing</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card accent-3">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Demographic Updates</span>
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpiDemographic">--</div>
+                        <div class="kpi-trend neutral" id="kpiDemographicTrend">
+                            <span>Processing</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card accent-4">
+                        <div class="kpi-header">
+                            <span class="kpi-label">Active Alerts</span>
+                            <div class="kpi-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                    <line x1="12" y1="9" x2="12" y2="13" />
+                                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value" id="kpiAlerts">0</div>
+                        <div class="kpi-trend neutral" id="kpiAlertsTrend">
+                            <span>System Normal</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Analytics Panels -->
+                <section class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Intelligence Insights</h2>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-primary" id="runFullAnalysis">Run Analysis</button>
+                        </div>
+                    </div>
+                    <div class="card-body-compact">
+                        <div class="insight-grid" id="insightGrid">
+                            <div class="insight-card" data-insight="temporal">
+                                <div class="insight-header">
+                                    <div class="insight-icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <polyline points="12 6 12 12 16 14" />
+                                        </svg>
+                                    </div>
+                                    <span class="insight-title">Temporal Analysis</span>
+                                </div>
+                                <p class="insight-desc">Monthly trends, YoY growth, seasonality patterns, weekday vs
+                                    weekend activity</p>
+                            </div>
+                            <div class="insight-card" data-insight="geographic">
+                                <div class="insight-header">
+                                    <div class="insight-icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="10" r="3" />
+                                            <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z" />
+                                        </svg>
+                                    </div>
+                                    <span class="insight-title">Geographic Analysis</span>
+                                </div>
+                                <p class="insight-desc">State/district adoption, regional hotspots, penetration gaps,
+                                    clustering</p>
+                            </div>
+                            <div class="insight-card" data-insight="demographic">
+                                <div class="insight-header">
+                                    <div class="insight-icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                            <circle cx="9" cy="7" r="4" />
+                                        </svg>
+                                    </div>
+                                    <span class="insight-title">Demographic Analysis</span>
+                                </div>
+                                <p class="insight-desc">Age distribution, child enrolment patterns, adult behavior
+                                    analysis</p>
+                            </div>
+                            <div class="insight-card" data-insight="anomaly">
+                                <div class="insight-header">
+                                    <div class="insight-icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path
+                                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                        </svg>
+                                    </div>
+                                    <span class="insight-title">Anomaly Detection</span>
+                                </div>
+                                <p class="insight-desc">Spike detection, fraud risk scoring, unusual patterns, outlier
+                                    districts</p>
+                            </div>
+                            <div class="insight-card" data-insight="operational">
+                                <div class="insight-header">
+                                    <div class="insight-icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                                            <line x1="8" y1="21" x2="16" y2="21" />
+                                        </svg>
+                                    </div>
+                                    <span class="insight-title">Operational Health</span>
+                                </div>
+                                <p class="insight-desc">Congestion zones, load balancing, underutilized centers,
+                                    capacity planning</p>
+                            </div>
+                            <div class="insight-card" data-insight="forecast">
+                                <div class="insight-header">
+                                    <div class="insight-icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                                            <polyline points="17 6 23 6 23 12" />
+                                        </svg>
+                                    </div>
+                                    <span class="insight-title">Demand Forecasting</span>
+                                </div>
+                                <p class="insight-desc">30-day predictions, capacity planning, trend extrapolation,
+                                    surge alerts</p>
+                            </div>
+                            <div class="insight-card" data-insight="comparative">
+                                <div class="insight-header">
+                                    <div class="insight-icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <line x1="18" y1="20" x2="18" y2="10" />
+                                            <line x1="12" y1="20" x2="12" y2="4" />
+                                            <line x1="6" y1="20" x2="6" y2="14" />
+                                        </svg>
+                                    </div>
+                                    <span class="insight-title">Comparative Analysis</span>
+                                </div>
+                                <p class="insight-desc">State vs national, regional benchmarks, child vs adult, period
+                                    comparisons</p>
+                            </div>
+                            <div class="insight-card" data-insight="policy">
+                                <div class="insight-header">
+                                    <div class="insight-icon">
+                                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                            <path d="M9 15l2 2 4-4" />
+                                        </svg>
+                                    </div>
+                                    <span class="insight-title">Policy Intelligence</span>
+                                </div>
+                                <p class="insight-desc">Action recommendations, priority ranking, resource allocation,
+                                    governance insights</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts -->
+                <section class="chart-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Activity Trends</h2>
+                            <button class="btn" id="showForecast">Show Forecast</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="trendsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Age Distribution</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="ageChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- State Heatmap -->
+                <section class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">State-wise Activity Heatmap</h2>
+                    </div>
+                    <div id="heatmapContainer">
+                        <div class="heatmap-grid" id="stateHeatmap"></div>
+                        <div class="heatmap-legend">
+                            <span>Activity Level:</span>
+                            <div class="legend-scale">
+                                <div class="legend-box" style="background: rgba(16, 185, 129, 0.1);"></div>
+                                <span>Low</span>
+                            </div>
+                            <div class="legend-scale">
+                                <div class="legend-box" style="background: rgba(16, 185, 129, 0.4);"></div>
+                                <span>Medium</span>
+                            </div>
+                            <div class="legend-scale">
+                                <div class="legend-box" style="background: rgba(16, 185, 129, 0.7);"></div>
+                                <span>High</span>
+                            </div>
+                            <div class="legend-scale">
+                                <div class="legend-box" style="background: rgba(16, 185, 129, 1);"></div>
+                                <span>Very High</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Top Districts Table -->
+                <section class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Top Districts by Activity</h2>
+                    </div>
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 60px;">Rank</th>
+                                    <th>District</th>
+                                    <th>State</th>
+                                    <th style="text-align: right;">Activity Count</th>
+                                </tr>
+                            </thead>
+                            <tbody id="districtsTableBody">
+                                <tr>
+                                    <td colspan="4"
+                                        style="text-align: center; color: var(--text-muted); padding: 24px;">Loading...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Autonomous Mode -->
+                <div class="autonomous-panel">
+                    <div class="autonomous-header">
+                        <h3 class="autonomous-title">Autonomous Mode</h3>
+                        <label class="toggle">
+                            <input type="checkbox" id="autonomousToggle">
+                            <div class="toggle-track">
+                                <div class="toggle-thumb"></div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="autonomous-stats">
+                        <div class="stat-cell">
+                            <div class="stat-label">Status</div>
+                            <div class="stat-value inactive" id="autonomousStatus">Inactive</div>
+                        </div>
+                        <div class="stat-cell">
+                            <div class="stat-label">Last Scan</div>
+                            <div class="stat-value" id="lastScan">Never</div>
+                        </div>
+                        <div class="stat-cell">
+                            <div class="stat-label">Next Scan</div>
+                            <div class="stat-value" id="nextScan">--</div>
+                        </div>
+                        <div class="stat-cell">
+                            <div class="stat-label">Alerts</div>
+                            <div class="stat-value" id="alertsGenerated">0</div>
+                        </div>
+                    </div>
+                    <button class="scan-button" id="manualScanBtn">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        Run Manual Scan
+                    </button>
+                </div>
+
+                <!-- Alerts -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Active Alerts</h2>
+                        <button class="btn-icon" id="refreshAlerts" title="Refresh">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <polyline points="23 4 23 10 17 10" />
+                                <polyline points="1 20 1 14 7 14" />
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="card-body-compact">
+                        <div class="alerts-list" id="alertsPanel">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                        <polyline points="22 4 12 14.01 9 11.01" />
+                                    </svg>
+                                </div>
+                                <p>No active alerts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Chat -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Intelligence Agent</h2>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-message agent">
+                                <div class="agent-label">AIDE Agent</div>
+                                <div class="chat-bubble">
+                                    Welcome. I analyze Aadhaar data to provide insights with transparent reasoning. Each
+                                    response shows my finding and explains how I arrived at it. Ask about trends,
+                                    anomalies, forecasts, or policy recommendations.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" class="chat-input" id="chatInput"
+                                placeholder="Ask about trends, anomalies, forecasts...">
+                            <button class="chat-send" id="chatSendBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13" />
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent Status -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Agent Status</h2>
+                    </div>
+                    <div class="card-body-compact">
+                        <div class="agent-grid">
+                            <div class="agent-card" data-agent="monitoring">
+                                <div class="agent-card-header">
+                                    <div class="agent-card-icon">M</div>
+                                    <span class="agent-card-name">Monitor</span>
+                                </div>
+                                <div class="agent-card-status">Click to run</div>
+                            </div>
+                            <div class="agent-card" data-agent="anomaly">
+                                <div class="agent-card-header">
+                                    <div class="agent-card-icon">A</div>
+                                    <span class="agent-card-name">Anomaly</span>
+                                </div>
+                                <div class="agent-card-status">Click to run</div>
+                            </div>
+                            <div class="agent-card" data-agent="forecast">
+                                <div class="agent-card-header">
+                                    <div class="agent-card-icon">F</div>
+                                    <span class="agent-card-name">Forecast</span>
+                                </div>
+                                <div class="agent-card-status">Click to run</div>
+                            </div>
+                            <div class="agent-card" data-agent="policy">
+                                <div class="agent-card-header">
+                                    <div class="agent-card-icon">P</div>
+                                    <span class="agent-card-name">Policy</span>
+                                </div>
+                                <div class="agent-card-status">Click to run</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+
+</html>
